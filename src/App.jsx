@@ -7,15 +7,15 @@ import "./App.css";
  */
 const LOOKBOOK = {
   Punk: [
-    "https://your-domain.com/path/to/punk-01.jpg",
-    "https://your-domain.com/path/to/punk-02.jpg",
-    "https://your-domain.com/path/to/punk-03.jpg",
-    "https://your-domain.com/path/to/punk-04.jpg",
+    "https://i.pinimg.com/1200x/b4/a9/9f/b4a99f394e1079938f5c282ca84bdd61.jpg",
+    "https://i.pinimg.com/1200x/cd/f0/d7/cdf0d73e6c211c1f6248431a064821fd.jpg",
+    "https://i.pinimg.com/1200x/8d/d5/a4/8dd5a4a359380b4cc88c70352ac78be7.jpg",
+    "https://i.pinimg.com/1200x/96/39/2a/96392a8ae215707ee3c4573fec4bc1e2.jpg",
   ],
   "Haute Couture": [
-    "https://your-domain.com/path/to/haute-01.jpg",
-    "https://your-domain.com/path/to/haute-02.jpg",
-    "https://your-domain.com/path/to/haute-03.jpg",
+    "https://i.pinimg.com/1200x/9c/70/26/9c70268c5e88d80b35b1c5113f8d7d2a.jpg",
+    "https://i.pinimg.com/1200x/91/c3/b0/91c3b09a28f0a4183bdaa06dcd325e03.jpg",
+    "https://i.pinimg.com/1200x/5d/31/54/5d31540db680c9a8066451c22cabae3c.jpg",
   ],
   Streetwear: [
     "https://your-domain.com/path/to/streetwear-01.jpg",
