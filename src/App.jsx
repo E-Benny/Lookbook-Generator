@@ -18,16 +18,16 @@ const LOOKBOOK = {
     "https://i.pinimg.com/1200x/5d/31/54/5d31540db680c9a8066451c22cabae3c.jpg",
   ],
   Streetwear: [
-    "https://your-domain.com/path/to/streetwear-01.jpg",
-    "https://your-domain.com/path/to/streetwear-02.jpg",
-    "https://your-domain.com/path/to/streetwear-03.jpg",
-    "https://your-domain.com/path/to/streetwear-04.jpg",
-    "https://your-domain.com/path/to/streetwear-05.jpg",
+    "https://i.pinimg.com/1200x/60/3c/84/603c84ab19693cdec4a48568fcc93786.jpg",
+    "https://i.pinimg.com/1200x/a2/02/cf/a202cf8ba4854e9743b407ca327e978c.jpg",
+    "https://i.pinimg.com/1200x/6b/b9/63/6bb963c550105db69d6e62d2d75d62bd.jpg",
+    "https://i.pinimg.com/1200x/8b/23/fe/8b23fe7f39bc0afe4c0707bd8d0e9968.jpg",
+    "https://i.pinimg.com/1200x/05/17/f9/0517f988495e39dd27e241c19a22d11d.jpg",
   ],
   Sexy: [
-    "https://your-domain.com/path/to/sexy-01.jpg",
-    "https://your-domain.com/path/to/sexy-02.jpg",
-    "https://your-domain.com/path/to/sexy-03.jpg",
+    "https://i.pinimg.com/1200x/c0/4d/7e/c04d7e4d48cc9e94b0e0ce73b6dae573.jpg",
+    "https://i.pinimg.com/1200x/4b/60/46/4b604673fd01899f32ee2d43b8278090.jpg",
+    "https://i.pinimg.com/1200x/94/1a/3b/941a3be4f49d55303bb1f643fa340433.jpg",
   ],
 };
 
