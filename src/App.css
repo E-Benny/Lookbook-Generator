@@ -1,168 +1,237 @@
+/* ========================================
+   CSS Custom Properties (Design Tokens)
+   ======================================== */
+
 :root {
-  --bg: #0f1115;
-  --panel: #161922;
-  --text: #e8ebf0;
-  --muted: #9aa3b2;
-  --accent: #6ea8fe;
-  --accent-2: #a78bfa;
-  --ring: rgba(110, 168, 254, 0.55);
-  --shadow: rgba(0, 0, 0, 0.35);
+  /* Dark theme color palette */
+  --bg: #0f1115;          /* Primary background - very dark blue-gray */
+  --panel: #161922;       /* Secondary background for cards and panels */
+  --text: #e8ebf0;        /* Primary text color - light gray */
+  --muted: #9aa3b2;       /* Secondary text color for less emphasis */
+  --accent: #6ea8fe;      /* Primary accent color - blue */
+  --accent-2: #a78bfa;    /* Secondary accent color - purple */
+  --ring: rgba(110, 168, 254, 0.55); /* Focus ring color with transparency */
+  --shadow: rgba(0, 0, 0, 0.35);     /* Box shadow color */
 }
 
+/* ========================================
+   CSS Reset & Base Styles
+   ======================================== */
+
+/* Universal box-sizing reset for consistent sizing */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
+/* Ensure full height layout for HTML structure */
 body, html, #root {
   height: 100%;
 }
 
+/* Body base styles with modern font stack and gradient background */
 body {
   margin: 0;
+  /* System font stack for optimal cross-platform typography */
   font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  /* Radial gradient background for visual depth */
   background: radial-gradient(1200px 800px at 10% 10%, #151826 0%, var(--bg) 60%);
   color: var(--text);
 }
 
+/* ========================================
+   App Layout & Container
+   ======================================== */
+
+/* Main application container with centered layout */
 .app {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 28px 20px 56px;
+  max-width: 1100px;     /* Maximum width for readability */
+  margin: 0 auto;        /* Center horizontally */
+  padding: 28px 20px 56px; /* Vertical and horizontal spacing */
 }
 
+/* ========================================
+   Header Section Styles
+   ======================================== */
+
+/* Main title styling */
 .header .title {
-  margin: 0 0 6px;
-  letter-spacing: 0.3px;
-  font-weight: 700;
-  font-size: 28px;
+  margin: 0 0 6px;       /* Bottom margin only */
+  letter-spacing: 0.3px; /* Slight letter spacing for elegance */
+  font-weight: 700;      /* Bold weight */
+  font-size: 28px;       /* Large, prominent size */
 }
 
+/* Subtitle with muted appearance */
 .header .subtitle {
   margin: 0;
-  color: var(--muted);
-  font-size: 14px;
+  color: var(--muted);   /* Use muted text color */
+  font-size: 14px;       /* Smaller, secondary text size */
 }
 
+/* Inline code styling within subtitle */
 .header .subtitle code {
-  background: #1d2130;
-  padding: 2px 6px;
-  border-radius: 6px;
-  color: #cbd5e1;
+  background: #1d2130;   /* Darker background for contrast */
+  padding: 2px 6px;      /* Small padding for readability */
+  border-radius: 6px;    /* Rounded corners */
+  color: #cbd5e1;        /* Slightly brighter text */
 }
 
+/* ========================================
+   Navigation Toolbar Styles
+   ======================================== */
+
+/* Toolbar container with flexible layout */
 .toolbar {
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: 22px 0 10px;
+  flex-wrap: wrap;       /* Allow wrapping on small screens */
+  gap: 10px;             /* Space between tabs */
+  margin: 22px 0 10px;   /* Vertical spacing from surrounding content */
 }
 
+/* Individual tab button styling */
 .tab {
-  appearance: none;
+  appearance: none;      /* Remove default button styling */
   border: 1px solid #2a2f40;
+  /* Subtle gradient background for depth */
   background: linear-gradient(180deg, #1a1e2b, #161a25);
   color: var(--text);
-  padding: 10px 14px;
-  border-radius: 10px;
-  cursor: pointer;
+  padding: 10px 14px;    /* Comfortable click target */
+  border-radius: 10px;   /* Rounded corners */
+  cursor: pointer;       /* Indicate interactivity */
   font-size: 14px;
+  /* Smooth transitions for hover effects */
   transition: transform 0.08s ease, box-shadow 0.15s ease, border-color 0.15s ease;
-  box-shadow: 0 4px 14px var(--shadow);
+  box-shadow: 0 4px 14px var(--shadow); /* Elevated appearance */
 }
 
+/* Tab hover state for interactivity feedback */
 .tab:hover {
-  transform: translateY(-1px);
-  border-color: #38405a;
+  transform: translateY(-1px); /* Subtle lift effect */
+  border-color: #38405a;       /* Lighter border on hover */
 }
 
+/* Active tab state with focus ring */
 .tab.is-active {
-  border-color: transparent;
-  outline: 2px solid var(--ring);
+  border-color: transparent;   /* Remove border */
+  outline: 2px solid var(--ring); /* Custom focus ring */
+  /* Slightly different gradient for active state */
   background: linear-gradient(180deg, #22273a, #171b28);
 }
 
+/* ========================================
+   Main Content Area Styles
+   ======================================== */
+
+/* Section title for current category */
 .section-title {
-  margin: 14px 0 12px;
-  font-size: 18px;
-  font-weight: 600;
-  color: #dbe2f1;
+  margin: 14px 0 12px;   /* Vertical spacing */
+  font-size: 18px;       /* Medium size for hierarchy */
+  font-weight: 600;      /* Semi-bold weight */
+  color: #dbe2f1;        /* Slightly brighter than body text */
 }
 
+/* ========================================
+   Image Grid Layout System
+   ======================================== */
+
+/* CSS Grid container for responsive image layout */
 .grid {
-  list-style: none;
-  padding: 0;
-  margin: 0;
+  list-style: none;      /* Remove list bullets */
+  padding: 0;            /* Remove default padding */
+  margin: 0;             /* Remove default margin */
   display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  gap: 14px;
+  grid-template-columns: repeat(12, 1fr); /* 12-column grid system */
+  gap: 14px;             /* Space between grid items */
 }
 
+/* Responsive grid breakpoints */
 @media (max-width: 1024px) {
-  .grid { grid-template-columns: repeat(8, 1fr); }
+  .grid { grid-template-columns: repeat(8, 1fr); } /* 8 columns on tablets */
 }
 @media (max-width: 720px) {
-  .grid { grid-template-columns: repeat(4, 1fr); }
+  .grid { grid-template-columns: repeat(4, 1fr); } /* 4 columns on small tablets */
 }
 @media (max-width: 480px) {
-  .grid { grid-template-columns: repeat(2, 1fr); }
+  .grid { grid-template-columns: repeat(2, 1fr); } /* 2 columns on mobile */
 }
 
+/* ========================================
+   Image Card Components
+   ======================================== */
+
+/* Individual image card container */
 .card {
-  grid-column: span 3;
-  background: var(--panel);
-  border: 1px solid #23283a;
-  border-radius: 14px;
-  overflow: hidden;
-  box-shadow: 0 10px 28px var(--shadow);
+  grid-column: span 3;   /* Each card spans 3 columns by default */
+  background: var(--panel); /* Secondary background color */
+  border: 1px solid #23283a; /* Subtle border */
+  border-radius: 14px;   /* Rounded corners */
+  overflow: hidden;      /* Ensure images don't overflow rounded corners */
+  box-shadow: 0 10px 28px var(--shadow); /* Elevated shadow */
 }
 
+/* Image styling within cards */
 .card img {
-  display: block;
-  width: 100%;
-  height: 220px;
-  object-fit: cover;
-  transition: transform 200ms ease;
-  background: #0d0f15;
+  display: block;        /* Remove inline spacing */
+  width: 100%;           /* Fill card width */
+  height: 220px;         /* Fixed height for consistency */
+  object-fit: cover;     /* Crop images to fit while maintaining aspect ratio */
+  transition: transform 200ms ease; /* Smooth hover animation */
+  background: #0d0f15;   /* Fallback background while loading */
 }
 
+/* Image hover effect for interactivity */
 .card:hover img {
-  transform: scale(1.02);
+  transform: scale(1.02); /* Slight zoom effect on hover */
 }
 
+/* Styling for failed image loads */
 .img-error {
-  opacity: 0.7;
+  opacity: 0.7;          /* Reduce opacity to indicate error state */
 }
 
+/* ========================================
+   Empty State Styling
+   ======================================== */
+
+/* Empty state when no images are available */
 .empty {
-  padding: 28px;
-  background: #141826;
-  border: 1px dashed #2d344b;
-  border-radius: 12px;
-  color: var(--muted);
+  padding: 28px;         /* Generous padding for content */
+  background: #141826;   /* Slightly different background */
+  border: 1px dashed #2d344b; /* Dashed border to indicate placeholder */
+  border-radius: 12px;   /* Rounded corners */
+  color: var(--muted);   /* Muted text color */
 }
 
+/* ========================================
+   Footer Section Styles
+   ======================================== */
+
+/* Footer container spacing */
 .footer {
-  margin-top: 32px;
-  color: var(--muted);
+  margin-top: 32px;      /* Space from main content */
+  color: var(--muted);   /* Muted text for secondary information */
 }
 
+/* Collapsible details section */
 .footer details {
-  background: #121624;
-  border: 1px solid #22283a;
-  border-radius: 12px;
-  padding: 12px 14px;
+  background: #121624;   /* Darker background */
+  border: 1px solid #22283a; /* Consistent border color */
+  border-radius: 12px;   /* Rounded corners */
+  padding: 12px 14px;    /* Internal padding */
 }
 
+/* Summary (clickable header) styling */
 .footer summary {
-  cursor: pointer;
-  font-weight: 600;
-  color: #cbd5e1;
+  cursor: pointer;       /* Indicate clickability */
+  font-weight: 600;      /* Semi-bold for emphasis */
+  color: #cbd5e1;        /* Brighter color for interactive element */
 }
 
+/* Ordered list styling within footer */
 .footer ol {
-  margin: 10px 0 0 18px;
-  padding: 0;
-  line-height: 1.7;
+  margin: 10px 0 0 18px; /* Top margin and left indent */
+  padding: 0;            /* Remove default padding */
+  line-height: 1.7;      /* Improved readability with increased line height */
 }

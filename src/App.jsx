@@ -2,8 +2,10 @@ import { useState } from "react";
 import "./App.css";
 
 /**
- * Replace these URLs with your own.
+ * LOOKBOOK configuration object
+ * Replace these URLs with your own image URLs.
  * You can add/remove categories or images as needed.
+ * Each category should contain an array of image URLs.
  */
 const LOOKBOOK = {
   Punk: [
@@ -31,13 +33,26 @@ const LOOKBOOK = {
   ],
 };
 
+/**
+ * Main App Component - Lookbook Generator
+ * A React component that displays fashion lookbook galleries organized by categories.
+ * Users can click between different style categories to view associated images.
+ */
 export default function App() {
+  // Extract category names from the LOOKBOOK object keys
   const categories = Object.keys(LOOKBOOK);
+  
+  // State to track the currently active/selected category
+  // Initialize with the first category in the list
   const [active, setActive] = useState(categories[0]);
+  
+  // Get the array of images for the currently active category
+  // Use nullish coalescing operator (??) to provide empty array fallback
   const images = LOOKBOOK[active] ?? [];
 
   return (
     <div className="app">
+      {/* Header section with title and instructions */}
       <header className="header">
         <h1 className="title">Lookbook Generator</h1>
         <p className="subtitle">
@@ -47,37 +62,44 @@ export default function App() {
         </p>
       </header>
 
+      {/* Navigation toolbar with category tabs */}
       <div className="toolbar" role="tablist" aria-label="Lookbook categories">
         {categories.map((cat) => (
           <button
             key={cat}
             className={`tab ${active === cat ? "is-active" : ""}`}
-            onClick={() => setActive(cat)}
+            onClick={() => setActive(cat)} // Update active category on click
             role="tab"
-            aria-selected={active === cat}
+            aria-selected={active === cat} // Accessibility: indicate selected state
           >
             {cat}
           </button>
         ))}
       </div>
 
+      {/* Main content area displaying the selected category's gallery */}
       <main>
+        {/* Display the name of the currently active category */}
         <h2 className="section-title">{active}</h2>
 
+        {/* Conditional rendering: show empty state or image gallery */}
         {images.length === 0 ? (
+          // Empty state when no images are available for the category
           <div className="empty">
             <p>No images yet. Add URLs to the <code>{active}</code> array.</p>
           </div>
         ) : (
+          // Image gallery grid when images are available
           <ul className="grid" aria-label={`${active} gallery`}>
             {images.map((src, idx) => (
               <li key={idx} className="card">
                 <img
                   src={src}
-                  alt={`${active} look ${idx + 1}`}
-                  loading="lazy"
+                  alt={`${active} look ${idx + 1}`} // Descriptive alt text for accessibility
+                  loading="lazy" // Optimize performance with lazy loading
                   onError={(e) => {
-                    // Soft fallback if a URL 404s
+                    // Error handler for failed image loads
+                    // Add error class for styling and update alt text
                     e.currentTarget.classList.add("img-error");
                     e.currentTarget.alt = "Image failed to load. Replace this URL.";
                   }}
@@ -88,6 +110,7 @@ export default function App() {
         )}
       </main>
 
+      {/* Footer with customization instructions */}
       <footer className="footer">
         <details>
           <summary>How to customize</summary>
