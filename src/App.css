@@ -175,7 +175,7 @@ body {
 .card img {
   display: block;        /* Remove inline spacing */
   width: 100%;           /* Fill card width */
-  height: 220px;         /* Fixed height for consistency */
+  height: 420px;         /* Fixed height for consistency */
   object-fit: cover;     /* Crop images to fit while maintaining aspect ratio */
   transition: transform 200ms ease; /* Smooth hover animation */
   background: #0d0f15;   /* Fallback background while loading */
